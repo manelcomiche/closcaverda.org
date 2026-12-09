@@ -14,6 +14,12 @@
 
   // Regular updates arrive once a week, in a quiet window.
   schedule: ['before 7am on monday'],
+  // Outside that window Renovate leaves its open PRs alone too (by default it keeps
+  // updating them, and every update re-ran the whole CI).
+  updateNotScheduled: false,
+  // Rebase a PR only when it conflicts, not every time main moves: rebasing on each
+  // merge re-ran CI on every open Renovate PR.
+  rebaseWhen: 'conflicted',
   prConcurrentLimit: 5,
   labels: ['dependencies'],
   rangeStrategy: 'bump',
@@ -35,6 +41,11 @@
   lockFileMaintenance: { automerge: true },
 
   packageRules: [
+    {
+      description: 'Digests and lock file maintenance carry no release timestamp, so minimumReleaseAge (timestamp-required since Renovate 42) left them pending forever on renovate/stability-days',
+      matchUpdateTypes: ['digest', 'pinDigest', 'lockFileMaintenance'],
+      minimumReleaseAge: null,
+    },
     {
       description: 'One PR per week for every non-major npm / Python update (0.x stays separate: minors can break there)',
       matchCategories: ['js', 'python'],
