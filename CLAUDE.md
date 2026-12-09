@@ -45,12 +45,6 @@ Verificación antes de dar algo por bueno: `pnpm lint && pnpm build`.
 - SEO cuidado: metadata por página vía `social()`, JSON-LD, sitemap, `llms.txt`. Mantenlo coherente al tocar contenido.
 - `images.unoptimized: true`: no hay optimización de imágenes de Next.
 
-## Gotchas
-
-- `styles/globals.css` es un residuo de shadcn que no se importa en ningún sitio; el CSS real es `app/globals.css` (+ `tailwind.config.ts`).
-- `CNAME` en la raíz es de la época de GitHub Pages (antes era HTML estático); hoy se despliega en Vercel.
-- `pnpm-workspace.yaml`: override `minimatch@10 → ^11.0.1` con justificación (las 3.x no se tocan porque rompen plugins de ESLint) y `minimumReleaseAge: 1440`.
-
 ## Despliegue
 
 Vercel, desde `main` (sin variables de entorno), Node 26.x. Dominio closcaverda.org.
@@ -58,5 +52,5 @@ Vercel, desde `main` (sin variables de entorno), Node 26.x. Dominio closcaverda.
 ## Git
 
 - `main` como rama principal; cambios en ramas (`chore/…`, `redesign-…`) y PR a `main`. El usuario suele pedir: commit, push, abrir PR, merge y borrar la rama.
-- Commits: los recientes en inglés con Conventional Commits (`chore(deps): …`, `ci: …`); los antiguos son libres.
+- Commits en inglés con Conventional Commits (`chore(deps): …`, `ci: …`).
 - Renovate (semanal, cooldown 7 días, auto-merge de minor/patch) + Dependabot solo para seguridad con auto-merge en `.github/workflows/dependabot-automerge.yml`. El único check de PR es el build de Vercel.
