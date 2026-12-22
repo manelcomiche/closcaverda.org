@@ -13,7 +13,10 @@
   ],
 
   // Regular updates arrive once a week, in a quiet window.
-  schedule: ['before 7am on monday'],
+  // The window lasts until 3pm because Renovate only merges a green PR in a later
+  // run *inside* it (updateNotScheduled: false skips the branch, merge included):
+  // with the old 7am limit, green PRs stayed open for weeks.
+  schedule: ['* 0-14 * * 1'],
   // Outside that window Renovate leaves its open PRs alone too (by default it keeps
   // updating them, and every update re-ran the whole CI).
   updateNotScheduled: false,
@@ -81,6 +84,24 @@
       matchCategories: ['js', 'python'],
       matchCurrentVersion: '/^v?0\\./',
       matchUpdateTypes: ['patch'],
+      automerge: true,
+    },
+    {
+      description: 'Internet-facing packages: checked every night, 1 day of cooldown instead of 7',
+      matchPackageNames: ['next', '@next/**', 'eslint-config-next', 'react', 'react-dom'],
+      matchUpdateTypes: ['minor', 'patch'],
+      matchCurrentVersion: '!/^v?0\\./',
+      // Its own nightly lane: exposed to the internet, so a fix can't wait for Monday
+      // nor for GitHub's advisory database (which is what wakes Dependabot up, and
+      // took two weeks with Next.js in November 2026).
+      schedule: ['* 0-6 * * *'],
+      updateNotScheduled: true,
+      minimumReleaseAge: '1 day',
+      prConcurrentLimit: 0,
+      branchConcurrentLimit: 0,
+      prPriority: 10,
+      groupName: 'critical packages',
+      groupSlug: 'critical',
       automerge: true,
     },
   ],
