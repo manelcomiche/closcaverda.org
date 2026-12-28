@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -57,9 +57,12 @@ export default function TurtleGallery({ turtleName, images }: TurtleGalleryProps
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          className="max-w-5xl p-0 bg-black/90 border-none rounded-lg"
+          // DialogContent adds its own close button on top of the one below: hide it
+          className="max-w-5xl p-0 bg-black/90 border-none rounded-lg [&>button]:hidden"
+          aria-describedby={undefined}
           onInteractOutside={() => setOpen(false)}
         >
+          <DialogTitle className="sr-only">Fotos de {turtleName}</DialogTitle>
           <div className="relative">
             <div className="relative h-[80vh] w-full">
               <Image

@@ -96,7 +96,7 @@ export default async function ProductPage({ params }: Props) {
       <JsonLd data={structuredData} />
       <SiteHeader />
       <main id="contingut">
-        <section className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 pb-20">
+        <section className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 sm:pt-14 pb-20">
           <Breadcrumbs items={crumbs} />
 
           <div className="mt-8 grid gap-12 lg:grid-cols-2 lg:gap-16">
@@ -111,7 +111,7 @@ export default async function ProductPage({ params }: Props) {
                   className="object-cover"
                 />
               </div>
-              <PriceSticker price={product.price} className="absolute -top-4 -right-2 sm:-right-5" />
+              <PriceSticker price={product.price} className="absolute -top-4 -right-2 sm:-right-4" />
             </div>
 
             <div className="lg:pt-6">
@@ -119,7 +119,19 @@ export default async function ProductPage({ params }: Props) {
               <p className="mt-4 text-xl font-semibold">
                 {formatPrice(product.price)}, 100% solidari amb la {site.partner.name}
               </p>
-              <p className="mt-6 text-lg text-pedra max-w-[56ch]">{product.longDescription}</p>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a
+                  href={mailto(`Reserva: ${product.title}`)}
+                  className="rounded-full bg-casc px-6 py-3 text-lg font-semibold text-posidonia hover:bg-[#ffe066] transition-colors"
+                >
+                  Reserva per correu
+                </a>
+                <p className="text-pedra">
+                  Recollida a l&apos;{site.pickup.name}, {site.pickup.locality}
+                </p>
+              </div>
+
+              <p className="mt-8 text-lg text-pedra max-w-[56ch]">{product.longDescription}</p>
 
               <h2 className="mt-10 text-xl font-bold">Característiques</h2>
               <ul className="mt-4 space-y-3">
@@ -130,18 +142,6 @@ export default async function ProductPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <a
-                  href={mailto(`Reserva: ${product.title}`)}
-                  className="rounded-full bg-casc px-7 py-3.5 text-lg font-semibold text-posidonia hover:bg-[#ffe066] transition-colors"
-                >
-                  Reserva per correu
-                </a>
-                <p className="text-pedra">
-                  Recollida a l&apos;{site.pickup.name}, {site.pickup.locality}
-                </p>
-              </div>
             </div>
           </div>
         </section>

@@ -107,8 +107,9 @@ export default function SeaChart() {
           <circle cx={origin[0]} cy={origin[1]} r="5" fill="#F4D23C" />
         </svg>
 
+        {/* Below lg the end of Maria's route comes up to this label: phones lift it above the chart, tablets keep it closer */}
         <span
-          className="absolute -translate-x-3 -translate-y-[calc(100%+1.25rem)] text-sm font-semibold text-casc whitespace-nowrap"
+          className="absolute -translate-x-3 max-md:top-0! max-md:-translate-y-full md:-translate-y-[calc(100%+1rem)] lg:-translate-y-[calc(100%+1.25rem)] text-sm font-semibold text-casc whitespace-nowrap"
           style={pct(origin)}
         >
           CRAM, el Prat
