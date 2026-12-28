@@ -114,7 +114,7 @@ export default function TurtlesPage() {
                   {turtle.status && <span className="text-sm font-semibold text-turquesa">{turtle.status}</span>}
                 </div>
                 <p className="text-sm italic text-pedra">{turtle.species}</p>
-                <p className="mt-3 text-pedra line-clamp-3">{turtle.shortDescription}</p>
+                <p className="mt-3 text-pedra">{turtle.shortDescription}</p>
               </li>
             ))}
           </ul>

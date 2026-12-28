@@ -1,8 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Image from "next/image"
-import { Dialog, DialogContent } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
@@ -14,7 +14,7 @@ interface TurtleGalleryProps {
 export default function TurtleGallery({ turtleName, images }: TurtleGalleryProps) {
   const [open, setOpen] = useState(false)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0)
+  const openerRef = useRef<HTMLButtonElement>(null)
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))
@@ -24,8 +24,8 @@ export default function TurtleGallery({ turtleName, images }: TurtleGalleryProps
     setCurrentImageIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1))
   }
 
-  const openGallery = (index: number) => {
-    setSelectedImageIndex(index)
+  const openGallery = (index: number, opener: HTMLButtonElement) => {
+    openerRef.current = opener
     setCurrentImageIndex(index)
     setOpen(true)
   }
@@ -41,7 +41,7 @@ export default function TurtleGallery({ turtleName, images }: TurtleGalleryProps
             key={index}
             aria-label={`Amplia la foto ${index + 1} de ${turtleName}`}
             className="relative aspect-[4/3] rounded-lg overflow-hidden cursor-pointer bg-posidonia/10 hover:opacity-90 transition-opacity"
-            onClick={() => openGallery(index)}
+            onClick={(e) => openGallery(index, e.currentTarget)}
           >
             <Image
               src={image || "/placeholder.svg"}
@@ -57,9 +57,17 @@ export default function TurtleGallery({ turtleName, images }: TurtleGalleryProps
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          className="max-w-5xl p-0 bg-black/90 border-none rounded-lg"
+          // DialogContent adds its own close button on top of the one below: hide it
+          className="max-w-5xl p-0 bg-black/90 border-none rounded-lg [&>button]:hidden"
+          aria-describedby={undefined}
           onInteractOutside={() => setOpen(false)}
+          // Without a DialogTrigger, Radix has nowhere to return focus to: send it back to the photo that opened it
+          onCloseAutoFocus={(e) => {
+            e.preventDefault()
+            openerRef.current?.focus()
+          }}
         >
+          <DialogTitle className="sr-only">Fotos de {turtleName}</DialogTitle>
           <div className="relative">
             <div className="relative h-[80vh] w-full">
               <Image

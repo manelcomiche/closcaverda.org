@@ -14,6 +14,18 @@ import { lastRealFix } from "@/lib/tracks"
 const formatDate = (date: Date) =>
   new Intl.DateTimeFormat("ca-ES", { day: "numeric", month: "long", year: "numeric" }).format(date)
 
+// Characteristics are "Label: value" lines. Some repeat a fact the header already shows (weight, date, status).
+function repeatsHeaderFact(line: string, { weight, rescueDate, status }: Turtle) {
+  const [label, value = ""] = line.split(": ")
+  if (label === "Pes" || label === "Pes en el rescat") return value === `${weight} kg`
+  if (label === "Estat") return !!status && value.startsWith(status)
+  if ((label === "Rescat" || label === "Ingrés") && rescueDate) {
+    const [day, , year] = rescueDate.split("/")
+    return value.startsWith(`${Number(day)} de `) && value.endsWith(year)
+  }
+  return false
+}
+
 const sponsorPerks = (name: string) => [
   "Certificat d'apadrinament personalitzat",
   `Actualitzacions periòdiques sobre ${name}`,
@@ -28,6 +40,7 @@ export default function TurtleDetail({ turtle, crumbs }: { turtle: Turtle; crumb
   const otherTurtles = turtles.filter((t) => t.slug !== turtle.slug).slice(0, 3)
   const paragraphs = turtle.description.split(/\n\s*\n/).filter(Boolean)
   const lastFix = lastRealFix(turtle.slug)
+  const characteristics = turtle.characteristics?.filter((line) => !repeatsHeaderFact(line, turtle)) ?? []
 
   const facts = [
     { label: "Espècie", value: <em>{turtle.species}</em> },
@@ -40,29 +53,38 @@ export default function TurtleDetail({ turtle, crumbs }: { turtle: Turtle; crumb
     <main id="contingut">
       {/* Header */}
       <section className="on-dark bg-posidonia text-escuma">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 pb-14 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-end">
-          <div>
-            <Breadcrumbs items={crumbs} className="text-escuma/70" />
-            <h1 className="display mt-6 text-[clamp(3.5rem,10vw,8rem)]">{turtle.name}</h1>
-            <p className="mt-4 text-lg text-escuma/85 max-w-[48ch]">{turtle.shortDescription}</p>
-            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-escuma/20 pt-5 max-w-md">
-              {facts.map((fact) => (
-                <div key={fact.label} className="flex flex-col-reverse">
-                  <dt className="text-sm text-escuma/65">{fact.label}</dt>
-                  <dd className="text-lg font-semibold">{fact.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-escuma/10">
-            <Image
-              src={sized(cover, 960)}
-              alt={`Tortuga marina ${turtle.name} al CRAM`}
-              fill
-              priority
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
-            />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-10 sm:pt-14 pb-14">
+          <Breadcrumbs items={crumbs} className="text-escuma/70" />
+          <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-start">
+            <div>
+              <h1 className="display text-[clamp(3.5rem,10vw,8rem)]">{turtle.name}</h1>
+              <p className="mt-4 text-lg text-escuma/85 max-w-[48ch]">{turtle.shortDescription}</p>
+              <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-escuma/20 pt-5 max-w-md">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="flex flex-col-reverse">
+                    <dt className="text-sm text-escuma/65">{fact.label}</dt>
+                    <dd className="text-lg font-semibold">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {/* The sponsor section is several screens down: jump there, where the price sits next to the email button */}
+              <a
+                href="#apadrina"
+                className="mt-8 inline-block rounded-full bg-casc px-6 py-3 text-lg font-semibold text-posidonia hover:bg-[#ffe066] transition-colors"
+              >
+                Apadrina {turtle.name}
+              </a>
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-escuma/10">
+              <Image
+                src={sized(cover, 960)}
+                alt={`Tortuga marina ${turtle.name} al CRAM`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -73,11 +95,11 @@ export default function TurtleDetail({ turtle, crumbs }: { turtle: Turtle; crumb
           <h2 id="historia" className="heading text-4xl sm:text-5xl">
             La història de {turtle.name}
           </h2>
-          {turtle.characteristics && turtle.characteristics.length > 0 && (
+          {characteristics.length > 0 && (
             <>
               <h3 className="mt-10 text-xl font-bold">Característiques</h3>
               <ul className="mt-4 space-y-3">
-                {turtle.characteristics.map((characteristic) => (
+                {characteristics.map((characteristic) => (
                   <li key={characteristic} className="flex gap-3 text-pedra">
                     <Check className="mt-1 h-5 w-5 shrink-0 text-closca" aria-hidden="true" />
                     {characteristic}

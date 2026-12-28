@@ -19,7 +19,7 @@ export default function NotFound() {
         </p>
         <ul className="mt-8 flex flex-wrap gap-4">
           <li>
-            <Link href="/" className="inline-block rounded-full bg-casc px-6 py-3 font-semibold">
+            <Link href="/" className="inline-block rounded-full border-2 border-casc bg-casc px-6 py-3 font-semibold">
               Torna a l&apos;inici
             </Link>
           </li>

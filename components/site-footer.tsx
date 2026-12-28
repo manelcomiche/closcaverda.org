@@ -9,7 +9,7 @@ export default function SiteFooter() {
   return (
     <footer className="on-dark bg-posidonia text-escuma">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 pt-16 pb-10">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 md:gap-8 lg:gap-12 md:grid-cols-[1.3fr_1fr_1.2fr_1.2fr] lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link href="/" className="inline-flex items-center gap-2">
               <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-escuma">

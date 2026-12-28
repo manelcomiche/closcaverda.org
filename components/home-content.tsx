@@ -126,15 +126,15 @@ export default function HomeContent() {
         </div>
 
         <dl className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 border-t-2 border-posidonia pt-8">
-          <div className="flex flex-col-reverse">
+          <div className="flex flex-col-reverse justify-end">
             <dt className="mt-2 text-pedra">Recaptat per al CRAM</dt>
             <dd className="heading text-5xl sm:text-6xl whitespace-nowrap">+120 €</dd>
           </div>
-          <div className="flex flex-col-reverse">
+          <div className="flex flex-col-reverse justify-end">
             <dt className="mt-2 text-pedra">Persones que ens donen suport</dt>
             <dd className="heading text-5xl sm:text-6xl whitespace-nowrap">+87</dd>
           </div>
-          <div className="flex flex-col-reverse">
+          <div className="flex flex-col-reverse justify-end">
             <dt className="mt-2 text-pedra">Tortugues que seguim</dt>
             <dd className="heading text-5xl sm:text-6xl whitespace-nowrap">{turtles.length}</dd>
           </div>
