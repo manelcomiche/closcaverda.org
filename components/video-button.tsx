@@ -1,8 +1,14 @@
 "use client"
 
 import { useState } from "react"
+import dynamic from "next/dynamic"
 import { Play } from "lucide-react"
-import YoutubePopup from "@/components/youtube-popup"
+
+// The popup brings framer-motion with it: fetch it when the visitor reaches for the button, not with the page.
+const preloadPopup = () => {
+  import("@/components/youtube-popup").catch(() => {}) // the click tries again
+}
+const YoutubePopup = dynamic(() => import("@/components/youtube-popup"))
 
 export default function VideoButton({ videoId, className = "" }: { videoId: string; className?: string }) {
   const [open, setOpen] = useState(false)
@@ -11,6 +17,8 @@ export default function VideoButton({ videoId, className = "" }: { videoId: stri
     <>
       <button
         type="button"
+        onPointerEnter={preloadPopup}
+        onFocus={preloadPopup}
         onClick={() => setOpen(true)}
         className={`inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline ${className}`}
       >
