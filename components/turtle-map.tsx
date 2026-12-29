@@ -21,21 +21,16 @@ export default function TurtleMap({ turtleName }: TurtleMapProps) {
   const mapInstanceRef = useRef<import("leaflet").Map | null>(null)
 
   useEffect(() => {
-    if (typeof window === "undefined" || !mapRef.current) return
-    let cancelled = false
+    const container = mapRef.current
+    if (!container) return
+    const controller = new AbortController()
+    const { signal } = controller
 
     const loadLeaflet = async () => {
-      const L = (await import("leaflet")).default
+      const [{ default: L }] = await Promise.all([import("leaflet"), import("leaflet/dist/leaflet.css")])
 
-      if (!document.querySelector('link[href*="leaflet.css"]')) {
-        const link = document.createElement("link")
-        link.rel = "stylesheet"
-        link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        document.head.appendChild(link)
-      }
-
-      if (cancelled || mapInstanceRef.current || !mapRef.current) return
-      const map = L.map(mapRef.current, { scrollWheelZoom: false })
+      if (signal.aborted || mapInstanceRef.current) return
+      const map = L.map(container, { scrollWheelZoom: false })
       mapInstanceRef.current = map
 
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -44,9 +39,10 @@ export default function TurtleMap({ turtleName }: TurtleMapProps) {
       }).addTo(map)
 
       try {
-        const response = await fetch(`/geojson/${turtleName}.geojson`)
+        const response = await fetch(`/geojson/${turtleName}.geojson`, { signal })
         if (!response.ok) throw new Error(`HTTP ${response.status}`)
         const data: { features: TrackFeature[] } = await response.json()
+        if (signal.aborted) return
 
         // Only show positions up to today; the file already holds the estimated route until the end of 2027.
         const now = Date.now()
@@ -93,6 +89,8 @@ export default function TurtleMap({ turtleName }: TurtleMapProps) {
 
         map.fitBounds(L.latLngBounds([...real, ...recent].map(latLng)), { padding: [24, 24] })
       } catch (error) {
+        // Leaving the page aborts the download and removes the map: nothing to report, nothing to draw on.
+        if (signal.aborted) return
         console.error("Error loading GeoJSON:", error)
         L.popup()
           .setLatLng([40.4, 3])
@@ -102,10 +100,20 @@ export default function TurtleMap({ turtleName }: TurtleMapProps) {
       }
     }
 
-    loadLeaflet()
+    // The map sits several screens down: wait until it is about to come into view.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        observer.disconnect()
+        loadLeaflet()
+      },
+      { rootMargin: "400px" },
+    )
+    observer.observe(container)
 
     return () => {
-      cancelled = true
+      observer.disconnect()
+      controller.abort()
       mapInstanceRef.current?.remove()
       mapInstanceRef.current = null
     }
