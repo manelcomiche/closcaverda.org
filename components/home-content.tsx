@@ -211,7 +211,7 @@ export default function HomeContent() {
           </div>
           <ul className="flex flex-wrap items-center gap-10">
             <li>
-              <Image src="/logoMMPOL.svg" alt={site.pickup.name} width={140} height={140} className="h-28 w-auto" />
+              <Image src="/logoMMPOL.webp" alt={site.pickup.name} width={140} height={140} className="h-28 w-auto" />
             </li>
             <li>
               <a href={site.partner.url} target="_blank" rel="noopener">
