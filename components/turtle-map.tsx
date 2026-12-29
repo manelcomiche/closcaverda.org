@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { RECENT_DAYS } from "@/lib/recent-days"
 
 interface TurtleMapProps {
   turtleName: string
@@ -10,8 +11,6 @@ interface TrackFeature {
   geometry: { type: string; coordinates: [number, number] }
   properties: { timestamp: string; source: "argos" | "simulacio" }
 }
-
-const RECENT_DAYS = 120
 
 const formatDate = (iso: string) =>
   new Intl.DateTimeFormat("ca-ES", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso))
