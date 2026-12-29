@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { loadTracks } from "@/lib/tracks"
 
 // Bead colours from the bracelets, one per turtle route.
@@ -118,14 +119,14 @@ export default function SeaChart() {
         {tracks.map((track, i) => {
           const end = project(endOf(track))
           return (
-            <a
+            <Link
               key={track.slug}
               href={`/tortugues/${track.slug}`}
               className="sea-chart-label absolute -translate-y-1/2 ml-2.5 rounded bg-posidonia/80 px-1 text-sm sm:text-base font-semibold whitespace-nowrap hover:underline underline-offset-4"
               style={{ ...pct(end), color: BEADS[i % BEADS.length], ["--i" as string]: i }}
             >
               {track.name}
-            </a>
+            </Link>
           )
         })}
       </div>
