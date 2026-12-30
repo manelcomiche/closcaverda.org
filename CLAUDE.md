@@ -6,7 +6,7 @@ Web de Closcaverda (https://closcaverda.org), proyecto escolar solidario (Instit
 
 ```bash
 pnpm lint && pnpm build                # verificación antes de dar algo por bueno (no hay tests)
-node scripts/generate-tracks.mjs       # regenera public/geojson/*.geojson desde cram.org
+node scripts/generate-tracks.mjs       # regenera data/tracks/*.geojson desde cram.org
 node scripts/generate-tracks.mjs --cache <dir>   # igual, leyendo <file>.kml de una carpeta local
 ```
 
@@ -21,8 +21,9 @@ Node está fijado a 26.15.1 en `.nvmrc` y `engines` por CVE-2026-143945 (`JSON.p
 
 - `scripts/generate-tracks.mjs` descarga los KML de CRAM/seaturtle.org y prolonga cada ruta día a día con posiciones simuladas hasta `END_DATE = 2027-12-31`. Cada punto lleva `source: "argos"` (real) o `"simulacio"` (estimado). Usa las demás rutas de CRAM como «mapa de agua» para no simular sobre tierra.
 - `turtle-map.tsx` filtra puntos hasta hoy en el navegador; `sea-chart` filtra en build, así que su ruta solo avanza al redesplegar.
+- `data/tracks/` guarda la serie completa. El mapa pide `/geojson/<slug>.geojson`, que genera `app/geojson/[file]/route.ts` en build sin los días simulados que ya no se dibujan.
 - A partir de 2028 no habrá más puntos simulados: hay que subir `END_DATE` y regenerar.
-- Una tortuga nueva necesita entrada en `data/turtles.ts`, en `TURTLES` del script y su `.geojson`.
+- Una tortuga nueva necesita entrada en `data/turtles.ts`, en `TURTLES` del script y su `.geojson` en `data/tracks/`.
 
 ## Convenciones
 

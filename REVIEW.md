@@ -27,7 +27,7 @@ Márcalos siempre como Important.
 - `next.config.mjs`, `app/sitemap.ts`, `components/json-ld.tsx` y `public/llms.txt`.
 
 ## No revisar
-- Lockfiles, código generado (`public/geojson/*.geojson`, `components/ui/` de shadcn) y lo que ya comprueba la CI
+- Lockfiles, código generado (`data/tracks/*.geojson`, `components/ui/` de shadcn) y lo que ya comprueba la CI
   (el build de Vercel, que falla con errores de TypeScript).
 
 ## Estilo

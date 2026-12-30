@@ -1,6 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { turtles } from "@/data/turtles"
+import { RECENT_DAYS } from "@/lib/recent-days"
 
 type Point = [number, number] // [lon, lat]
 
@@ -23,9 +24,21 @@ interface TrackFile {
 }
 
 function readTrackFile(slug: string): TrackFile | null {
-  const file = path.join(process.cwd(), "public", "geojson", `${slug}.geojson`)
+  const file = path.join(process.cwd(), "data", "tracks", `${slug}.geojson`)
   if (!fs.existsSync(file)) return null
   return JSON.parse(fs.readFileSync(file, "utf8"))
+}
+
+// The track without the simulated days the live map can no longer draw. It draws the last RECENT_DAYS up to the
+// visitor's day, which is never earlier than the build; five extra days leave room for clocks and time zones.
+export function publicTrack(slug: string): TrackFile | null {
+  const data = readTrackFile(slug)
+  if (!data) return null
+  const since = Date.now() - (RECENT_DAYS + 5) * 864e5
+  const features = data.features.filter(
+    (f) => f.properties.source === "argos" || new Date(f.properties.timestamp).getTime() >= since,
+  )
+  return { ...data, features }
 }
 
 export function lastRealFix(slug: string): Date | null {

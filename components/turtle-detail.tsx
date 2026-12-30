@@ -124,7 +124,7 @@ export default function TurtleDetail({ turtle, crumbs }: { turtle: Turtle; crumb
 
       {gallery.length > 1 && (
         <section aria-labelledby="galeria" className="mx-auto max-w-7xl px-4 sm:px-6 pb-20">
-          <TurtleGallery turtleName={turtle.name} images={gallery.map((src) => sized(src, 1200))} />
+          <TurtleGallery turtleName={turtle.name} images={gallery} />
         </section>
       )}
 

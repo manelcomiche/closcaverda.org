@@ -1,4 +1,4 @@
-// Builds public/geojson/<turtle>.geojson from the CRAM satellite tracks, then extends each one day by day
+// Builds data/tracks/<turtle>.geojson from the CRAM satellite tracks, then extends each one day by day
 // until END_DATE with a simulated position once the real transmitter has stopped.
 //
 //   node scripts/generate-tracks.mjs              fetch the KML files from cram.org
@@ -12,7 +12,7 @@ import path from "node:path"
 
 const KML_BASE = "https://www.cram.org/wp-content/uploads/"
 const END_DATE = "2027-12-31T23:59:59Z"
-const OUT_DIR = path.join(process.cwd(), "public", "geojson")
+const OUT_DIR = path.join(process.cwd(), "data", "tracks")
 
 // Our turtles and the CRAM/seaturtle.org tag that recorded each one (see cram.org/seguimiento-tortugas-satelite).
 const TURTLES = [

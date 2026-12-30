@@ -106,7 +106,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ca" className={bricolage.variable} suppressHydrationWarning>
+    // data-scroll-behavior: without it, the smooth scrolling in globals.css leaves client navigations at the page's end
+    <html lang="ca" className={bricolage.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body className="font-sans">
         <a
           href="#contingut"

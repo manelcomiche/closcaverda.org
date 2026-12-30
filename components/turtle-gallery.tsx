@@ -5,6 +5,7 @@ import Image from "next/image"
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog"
 import { ChevronLeft, ChevronRight, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { sized } from "@/lib/images"
 
 interface TurtleGalleryProps {
   turtleName: string
@@ -44,7 +45,7 @@ export default function TurtleGallery({ turtleName, images }: TurtleGalleryProps
             onClick={(e) => openGallery(index, e.currentTarget)}
           >
             <Image
-              src={image || "/placeholder.svg"}
+              src={sized(image, 640) || "/placeholder.svg"}
               alt={`Tortuga marina ${turtleName}, foto ${index + 1}`}
               fill
               loading="lazy"
@@ -71,7 +72,7 @@ export default function TurtleGallery({ turtleName, images }: TurtleGalleryProps
           <div className="relative">
             <div className="relative h-[80vh] w-full">
               <Image
-                src={images[currentImageIndex] || "/placeholder.svg"}
+                src={sized(images[currentImageIndex], 1200) || "/placeholder.svg"}
                 alt={`${turtleName} - imatge ${currentImageIndex + 1}`}
                 fill
                 className="object-contain"
